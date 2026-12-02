@@ -1,0 +1,84 @@
+{
+  "task_id": "IRIS-SIG-10",
+  "run_id": "8fd62b92-24cc-416e-9bb5-249469b3a055",
+  "mode": "fixture",
+  "source_url": "https://thueringen.de/bauleitplanung",
+  "fixture_path": "/app/tests/fixtures/thuringia_bauleitplanung_sample.html",
+  "dry_run": false,
+  "status": "partial",
+  "started_at": "2026-12-02T02:39:26.193240Z",
+  "finished_at": "2026-12-02T02:39:26.342753Z",
+  "duration_ms": 149,
+  "records_fetched": 8,
+  "records_filtered": 3,
+  "records_accepted": 4,
+  "records_inserted": 4,
+  "records_updated": 0,
+  "records_rejected": 1,
+  "geocoder_mode": "mock",
+  "errors": [
+    {
+      "stage": "validate",
+      "record_ref": "plan-2024-064",
+      "error_message": "approval_date: Value error, Ungültiges Kalenderdatum: '31.02.2024'"
+    }
+  ],
+  "records": [
+    {
+      "record_key": "18b43d3b3589d67fa51a0505d0228cf971b645c91fd10305ed2b155fb1cec194",
+      "plan_reference": "BP 041/2024",
+      "title": "Bebauungsplan Nr. 12 „Gewerbegebiet Eisenach-Nord“",
+      "municipality": "Eisenach",
+      "district": "Wartburgkreis",
+      "land_use_category": "GE",
+      "corridor_match_reason": "municipality_allowlist:Eisenach",
+      "approval_status": "Genehmigt",
+      "approval_date": "2024-03-14",
+      "geocode_status": "mock",
+      "geom_ewkt": "SRID=25832;POINT(592342.784 5647823.804)",
+      "upsert": "inserted"
+    },
+    {
+      "record_key": "e843b02cb55e9f1c4ba975a2e2154e69e325950d794a61bc78792311a7b57956",
+      "plan_reference": "BP 118/2023",
+      "title": "Industriepark Hörselberg – 2. Änderung",
+      "municipality": "Hörselberg-Hainich",
+      "district": "Wartburgkreis",
+      "land_use_category": "GI",
+      "corridor_match_reason": "municipality_allowlist:Hörselberg-Hainich",
+      "approval_status": "Satzung in Kraft",
+      "approval_date": "2023-11-09",
+      "geocode_status": "mock",
+      "geom_ewkt": "SRID=25832;POINT(602952.370 5648991.712)",
+      "upsert": "inserted"
+    },
+    {
+      "record_key": "6198deb6731446b136a49e648b5f47b01ef779940d05d6c2d493c2ef928211fa",
+      "plan_reference": "BP 077/2024",
+      "title": "Logistikzentrum Gotha-Süd",
+      "municipality": "Gotha",
+      "district": "Landkreis Gotha",
+      "land_use_category": "LOGISTIK",
+      "corridor_match_reason": "municipality_allowlist:Gotha",
+      "approval_status": "Beschlossen",
+      "approval_date": "2024-05-22",
+      "geocode_status": "mock",
+      "geom_ewkt": "SRID=25832;POINT(620738.033 5645471.123)",
+      "upsert": "inserted"
+    },
+    {
+      "record_key": "f9778054398d3fac767ea022d8413dd9b686da22c96fa0326ef61557030c8ed9",
+      "plan_reference": "BP 009/2024",
+      "title": "Gewerbepark Nohra, 1. Bauabschnitt",
+      "municipality": "Nohra",
+      "district": "Landkreis Weimarer Land",
+      "land_use_category": "GE",
+      "corridor_match_reason": "municipality_allowlist:Nohra",
+      "approval_status": "Öffentliche Auslegung",
+      "approval_date": "2024-06-03",
+      "geocode_status": "mock",
+      "geom_ewkt": "SRID=25832;POINT(657986.219 5648531.983)",
+      "upsert": "inserted"
+    }
+  ]
+}

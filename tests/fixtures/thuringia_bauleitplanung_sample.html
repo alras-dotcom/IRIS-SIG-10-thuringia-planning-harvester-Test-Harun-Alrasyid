@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bauleitplanung in Thüringen – Bürgerportal (Beispieldaten)</title>
+  <meta name="description" content="Öffentliches Register der Bauleitpläne in Thüringen, Beispielseite für den IRIS-SIG-10 Harvester.">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand__mark">TH</span>
+      <span class="brand__name">Thüringen – Bürgerportal</span>
+    </div>
+    <nav aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="/">Start</a></li>
+        <li><a href="/bauleitplanung" aria-current="page">Bauleitplanung</a></li>
+        <li><a href="/foerderung">Förderung</a></li>
+        <li><a href="/service">Service</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <p class="breadcrumb"><a href="/">Start</a> &gt; Bauleitplanung</p>
+    <h1>Bauleitplanung in Thüringen</h1>
+    <p class="lead">
+      Übersicht der bei den kommunalen Planungsstellen eingereichten und
+      veröffentlichten Bebauungspläne. Die Angaben dienen der Information;
+      Rechtsverbindlichkeit besitzt ausschließlich die bekannt gemachte Satzung.
+    </p>
+
+    <section class="filter-panel" aria-label="Filter">
+      <h2>Pläne suchen</h2>
+      <form action="/bauleitplanung" method="get">
+        <label for="q">Stichwort</label>
+        <input id="q" name="q" type="search" placeholder="Gemeinde, Vorhaben oder Aktenzeichen">
+        <label for="landkreis">Landkreis</label>
+        <select id="landkreis" name="landkreis">
+          <option value="">Alle Landkreise</option>
+          <option value="Wartburgkreis">Wartburgkreis</option>
+          <option value="Landkreis Gotha">Landkreis Gotha</option>
+          <option value="Landkreis Weimarer Land">Landkreis Weimarer Land</option>
+        </select>
+        <button type="submit">Suchen</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="results-heading">
+      <div class="results-header">
+        <h2 id="results-heading">Veröffentlichte Bauleitpläne</h2>
+        <p class="results-count">8 Datensätze gefunden</p>
+      </div>
+
+      <table id="bauleitplanung" class="bauleitplanung" data-source="Bürgerportal Thüringen">
+        <caption>Registerauszug: Bauleitpläne und Satzungen (Beispieldaten)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Aktenzeichen</th>
+            <th scope="col">Vorhaben</th>
+            <th scope="col">Gemeinde</th>
+            <th scope="col">Landkreis</th>
+            <th scope="col">Nutzungsart</th>
+            <th scope="col">Status</th>
+            <th scope="col">Beschlossen am</th>
+            <th scope="col">Ort</th>
+            <th scope="col">Hinweis</th>
+            <th scope="col">Quelle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="plan-row" data-plan-id="plan-2024-041">
+            <td data-label="Aktenzeichen">BP 041/2024</td>
+            <td data-label="Vorhaben">Bebauungsplan Nr. 12 „Gewerbegebiet Eisenach-Nord“</td>
+            <td data-label="Gemeinde">Eisenach</td>
+            <td data-label="Landkreis">Wartburgkreis</td>
+            <td data-label="Nutzungsart">Gewerbegebiet (GE)</td>
+            <td data-label="Status"><span class="badge badge--approved">Genehmigt</span></td>
+            <td data-label="Beschlossen am">14.03.2024</td>
+            <td data-label="Ort">Eisenach, Thüringen</td>
+            <td data-label="Hinweis">Erweiterung bestehender Gewerbeflächen; verkehrliche Erschließung über die B 19.</td>
+            <td data-label="Quelle"><a href="/bauleitplanung/plan/2024-041">Planunterlagen</a></td>
+          </tr>
+          <tr class="plan-row" data-plan-id="plan-2023-118">
+            <td data-label="Aktenzeichen">BP 118/2023</td>
+            <td data-label="Vorhaben">Industriepark Hörselberg – 2. Änderung</td>
+            <td data-label="Gemeinde">Hörselberg-Hainich</td>
+            <td data-label="Landkreis">Wartburgkreis</td>
+            <td data-label="Nutzungsart">Industriegebiet (GI)</td>
+            <td data-label="Status"><span class="badge">Satzung in Kraft</span></td>
+            <td data-label="Beschlossen am">09.11.2023</td>
+            <td data-label="Ort">Hörselberg-Hainich, Thüringen</td>
+            <td data-label="Hinweis">Logistik- und Produktionsflächen; Lage südlich der A 4.</td>
+            <td data-label="Quelle"><a href="/bauleitplanung/plan/2023-118">Planunterlagen</a></td>
+          </tr>
+          <tr class="plan-row" data-plan-id="plan-2024-077">
+            <td data-label="Aktenzeichen">BP 077/2024</td>
+            <td data-label="Vorhaben">Logistikzentrum Gotha-Süd</td>
+            <td data-label="Gemeinde">Gotha</td>
+            <td data-label="Landkreis">Landkreis Gotha</td>
+            <td data-label="Nutzungsart">Sondergebiet Logistik</td>
+            <td data-label="Status"><span class="badge">Beschlossen</span></td>
+            <td data-label="Beschlossen am">22.05.2024</td>
+            <td data-label="Ort">Gotha, Thüringen</td>
+            <td data-label="Hinweis">Distributionszentrum; Anbindung an die A 4 geplant.</td>
+            <td data-label="Quelle"><a href="/bauleitplanung/plan/2024-077">Planunterlagen</a></td>
+          </tr>
+          <tr class="plan-row" data-plan-id="plan-2024-009">
+            <td data-label="Aktenzeichen">BP 009/2024</td>
+            <td data-label="Vorhaben">Gewerbepark Nohra, 1. Bauabschnitt</td>
+            <td data-label="Gemeinde">Nohra</td>
+            <td data-label="Landkreis">Landkreis Weimarer Land</td>
+            <td data-label="Nutzungsart">Gewerbegebiet (GE)</td>
+            <td data-label="Status"><span class="badge">Öffentliche Auslegung</span></td>
+            <td data-label="Beschlossen am">03.06.2024</td>
+            <td data-label="Ort">Nohra, Thüringen</td>
+            <td data-label="Hinweis">Ansiedlung mittelständischer Betriebe; Beteiligung der Öffentlichkeit läuft.</td>
+            <td data-label="Quelle"><a href="/bauleitplanung/plan/2024-009">Planunterlagen</a></td>
+          </tr>
+          <tr class="plan-row" data-plan-id="plan-2024-031">
+            <td data-label="Aktenzeichen">BP 031/2024</td>
+            <td data-label="Vorhaben">Wohngebiet Jena-Lobeda, 3. Änderung</td>
+            <td data-label="Gemeinde">Jena</td>
+            <td data-label="Landkreis">Kreisfreie Stadt Jena</td>
+            <td data-label="Nutzungsart">Allgemeines Wohngebiet (WA)</td>
+            <td data-label="Status"><span class="badge">Beschlossen</span></td>
+            <td data-label="Beschlossen am">18.04.2024</td>
+            <td data-label="Ort">Jena, Thüringen</td>
+            <td data-label="Hinweis">Einfamilienhäuser und Kindertagesstätte; kein Gewerbe vorgesehen.</td>
+            <td data-label="Quelle"><a href="/bauleitplanung/plan/2024-031">Planunterlagen</a></td>
+          </tr>
+          <tr class="plan-row" data-plan-id="plan-2023-052">
+            <td data-label="Aktenzeichen">BP 052/2023</td>
+            <td data-label="Vorhaben">Gewerbegebiet Meiningen-Süd</td>
+            <td data-label="Gemeinde">Meiningen</td>
+            <td data-label="Landkreis">Landkreis Schmalkalden-Meiningen</td>
+            <td data-label="Nutzungsart">Gewerbegebiet (GE)</td>
+            <td data-label="Status"><span class="badge badge--approved">Genehmigt</span></td>
+            <td data-label="Beschlossen am">12.10.2023</td>
+            <td data-label="Ort">Meiningen, Thüringen</td>
+            <td data-label="Hinweis">Handwerksbetriebe und Lagerflächen; außerhalb des A-4-Korridors.</td>
+            <td data-label="Quelle"><a href="/bauleitplanung/plan/2023-052">Planunterlagen</a></td>
+          </tr>
+          <tr class="plan-row" data-plan-id="plan-2023-201">
+            <td data-label="Aktenzeichen">BP 201/2023</td>
+            <td data-label="Vorhaben">Industriepark Nordhausen-Ost</td>
+            <td data-label="Gemeinde">Nordhausen</td>
+            <td data-label="Landkreis">Landkreis Nordhausen</td>
+            <td data-label="Nutzungsart">Industriegebiet (GI)</td>
+            <td data-label="Status"><span class="badge badge--approved">Genehmigt</span></td>
+            <td data-label="Beschlossen am">27.07.2023</td>
+            <td data-label="Ort">Nordhausen, Thüringen</td>
+            <td data-label="Hinweis">Produktionsstandort; keine räumliche Nähe zur A 4.</td>
+            <td data-label="Quelle"><a href="/bauleitplanung/plan/2023-201">Planunterlagen</a></td>
+          </tr>
+          <tr class="plan-row" data-plan-id="plan-2024-064">
+            <td data-label="Aktenzeichen">BP 064/2024</td>
+            <td data-label="Vorhaben">Industriegebiet Erfurt-Nord, 4. Änderung</td>
+            <td data-label="Gemeinde">Erfurt</td>
+            <td data-label="Landkreis">Kreisfreie Stadt Erfurt</td>
+            <td data-label="Nutzungsart">Industriegebiet (GI)</td>
+            <td data-label="Status"><span class="badge badge--approved">Genehmigt</span></td>
+            <td data-label="Beschlossen am">31.02.2024</td>
+            <td data-label="Ort">Erfurt, Thüringen</td>
+            <td data-label="Hinweis">Erweiterung für produzierendes Gewerbe; Datumsangabe in der Quelle fehlerhaft.</td>
+            <td data-label="Quelle"><a href="/bauleitplanung/plan/2024-064">Planunterlagen</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="pagination" aria-label="Seitennavigation">
+        <span>Seite 1 von 1</span>
+      </p>
+    </section>
+
+    <aside class="notice" role="note">
+      <h2>Hinweis zu den Daten</h2>
+      <p>
+        Diese Beispieldaten dienen ausschließlich der technischen Erprobung des
+        Harvesters IRIS-SIG-10. Sie sind kein amtlicher Auszug und begründen
+        keine Rechte oder Ansprüche. Maßgeblich sind die Veröffentlichungen der
+        jeweiligen Gemeinde.
+      </p>
+      <p>
+        Lizenzhinweis: Die Beispielseite ist synthetisch. Für echte
+        Verwaltungsdaten gelten die Nutzungsbedingungen der Quelle
+        (DL-DE-BY-2.0 bzw. die jeweils angegebene Lizenz).
+      </p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>© Freistaat Thüringen (Beispieldaten) · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,84 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: iris
+      POSTGRES_USER: iris
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-iris}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - iris_pgdata:/var/lib/postgresql/data
+      - ./sql/001_init_iris_staging.sql:/docker-entrypoint-initdb.d/001_init_iris_staging.sql:ro
+      - ./sql:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iris -d iris"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  harvester:
+    build:
+      context: .
+      target: runtime
+    image: iris-sig-10-thuringia-harvester:local
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TASK_ID: IRIS-SIG-10
+      SOURCE_URL: https://thueringen.de/bauleitplanung
+      DATABASE_URL: postgresql://iris:${POSTGRES_PASSWORD:-iris}@db:5432/iris
+      MODE: fixture
+      GEOCODER_MODE: mock
+      NOMINATIM_BASE_URL: http://host.docker.internal:8080
+      CORRIDOR_BUFFER_METERS: "10000"
+      LOG_LEVEL: INFO
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - iris_evidence:/app/evidence
+    # Two consecutive runs in one container are the built-in idempotency
+    # proof: run1 inserts 4 rows, run2 updates the same 4 rows and inserts 0.
+    command:
+      - /bin/sh
+      - -c
+      - |
+        set -eu
+        python -m src.main --init-db --mode fixture --output-json /app/evidence/run1.json
+        python -m src.main --mode fixture --output-json /app/evidence/run2.json
+
+  # Destructive PostGIS integration test target. It is hidden behind the
+  # "test" profile so a normal `docker compose up` never truncates the database.
+  # Usage:
+  #   docker compose --profile test run --rm --build harvester-test
+  harvester-test:
+    build:
+      context: .
+      target: test
+    image: iris-sig-10-thuringia-harvester:test
+    init: true
+    profiles: ["test"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TASK_ID: IRIS-SIG-10
+      SOURCE_URL: https://thueringen.de/bauleitplanung
+      DATABASE_URL: postgresql://iris:${POSTGRES_PASSWORD:-iris}@db:5432/iris
+      TEST_DATABASE_URL: postgresql://iris:${POSTGRES_PASSWORD:-iris}@db:5432/iris
+      RUN_DB_TESTS: "1"
+      MODE: fixture
+      GEOCODER_MODE: mock
+      NOMINATIM_BASE_URL: http://host.docker.internal:8080
+      CORRIDOR_BUFFER_METERS: "10000"
+      LOG_LEVEL: INFO
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["python", "-m", "pytest", "-q", "-m", "integration"]
+
+volumes:
+  iris_pgdata:
+  iris_evidence:

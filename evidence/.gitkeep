@@ -1,0 +1,2 @@
+# Named-volume evidence output is stored by the container.
+# This directory is only used by local (non-Docker) runs.

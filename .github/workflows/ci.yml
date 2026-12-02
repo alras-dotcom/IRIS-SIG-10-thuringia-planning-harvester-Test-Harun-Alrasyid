@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    name: Offline tests and dry run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install test dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Run offline pytest suite
+        run: pytest -q
+
+      - name: Fixture dry run
+        run: |
+          python -m src.main \
+            --mode fixture \
+            --dry-run \
+            --output-json evidence/dry_run.json
+
+      - name: Upload offline evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-evidence
+          path: evidence/dry_run.json
+          if-no-files-found: error
+
+  postgis-proof:
+    name: PostGIS idempotency proof
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and run fixture twice
+        run: docker compose up --build --abort-on-container-exit --exit-code-from harvester harvester
+
+      - name: Copy evidence from the container volume
+        run: |
+          mkdir -p evidence
+          docker compose cp harvester:/app/evidence/run1.json evidence/run1.json
+          docker compose cp harvester:/app/evidence/run2.json evidence/run2.json
+
+      - name: Run SQL verification queries
+        run: |
+          docker compose up -d db
+          docker compose exec -T db psql \
+            -U iris -d iris \
+            -f /sql/002_sample_queries.sql \
+            | tee evidence/postgis_queries.txt
+
+      - name: Upload PostGIS evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: postgis-evidence
+          path: evidence/
+          if-no-files-found: warn
+
+      - name: Tear down containers and volume
+        if: always()
+        run: docker compose down -v

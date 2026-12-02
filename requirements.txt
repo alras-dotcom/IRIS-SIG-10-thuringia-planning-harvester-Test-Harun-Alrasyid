@@ -1,0 +1,8 @@
+beautifulsoup4==4.12.3
+lxml==5.3.0
+pydantic==2.10.5
+pydantic-settings==2.7.1
+psycopg[binary]==3.2.4
+requests==2.32.3
+pyproj==3.7.0
+shapely==2.0.6

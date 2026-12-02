@@ -1,0 +1,96 @@
+            relation            | row_count 
+--------------------------------+-----------
+ geocode_cache                  |         7
+ harvest_errors                 |         2
+ harvest_runs                   |         2
+ thuringia_industrial_approvals |         4
+(4 rows)
+
+                run_id                |          started_at           |          finished_at          | status  | records_fetched | records_filtered | records_inserted | records_updated | records_rejected | records_accepted 
+--------------------------------------+-------------------------------+-------------------------------+---------+-----------------+------------------+------------------+-----------------+------------------+------------------
+ f422502e-0269-4670-a8e2-e6e551d60628 | 2026-12-02 02:39:27.168671+00 | 2026-12-02 02:39:27.295047+00 | partial |               8 |                3 |                0 |               4 |                1 |                4
+ 8fd62b92-24cc-416e-9bb5-249469b3a055 | 2026-12-02 02:39:26.193565+00 | 2026-12-02 02:39:26.342948+00 | partial |               8 |                3 |                4 |               0 |                1 |                4
+(2 rows)
+
+ rows_total | rows_with_geometry | wrong_srid | invalid_geometry | min_easting | max_easting | min_northing | max_northing 
+------------+--------------------+------------+------------------+-------------+-------------+--------------+--------------
+          4 |                  4 |          0 |                0 |   592342.78 |   657986.22 |   5645471.12 |   5648991.71
+(1 row)
+
+ rows_not_in_epsg_25832 
+------------------------
+                      0
+(1 row)
+
+ total_rows | distinct_record_keys | duplicate_rows 
+------------+----------------------+----------------
+          4 |                    4 |              0
+(1 row)
+
+ record_key | occurrences 
+------------+-------------
+(0 rows)
+
+ invalid_record_keys 
+---------------------
+                   0
+(1 row)
+
+  stage   | errors 
+----------+--------
+ validate |      2
+(1 row)
+
+          created_at           |                run_id                |  stage   |  record_ref   |                           error_message                            | plan_reference |                  validation_detail                  
+-------------------------------+--------------------------------------+----------+---------------+--------------------------------------------------------------------+----------------+-----------------------------------------------------
+ 2026-12-02 02:39:27.292893+00 | f422502e-0269-4670-a8e2-e6e551d60628 | validate | plan-2024-064 | approval_date: Value error, Ung├╝ltiges Kalenderdatum: '31.02.2024' | BP 064/2024    | Value error, Ung├╝ltiges Kalenderdatum: '31.02.2024'
+ 2026-12-02 02:39:26.340753+00 | 8fd62b92-24cc-416e-9bb5-249469b3a055 | validate | plan-2024-064 | approval_date: Value error, Ung├╝ltiges Kalenderdatum: '31.02.2024' | BP 064/2024    | Value error, Ung├╝ltiges Kalenderdatum: '31.02.2024'
+(2 rows)
+
+ cached_queries | wrong_srid | bad_latitude | bad_longitude 
+----------------+------------+--------------+---------------
+              7 |          0 |            0 |             0
+(1 row)
+
+           corridor_match_reason           | records 
+-------------------------------------------+---------
+ municipality_allowlist:Eisenach           |       1
+ municipality_allowlist:Gotha              |       1
+ municipality_allowlist:H├╢rselberg-Hainich |       1
+ municipality_allowlist:Nohra              |       1
+(4 rows)
+
+ geocode_status | records 
+----------------+---------
+ cached         |       4
+(1 row)
+
+ approvals_without_run 
+-----------------------
+                     0
+(1 row)
+
+ errors_without_run 
+--------------------
+                  0
+(1 row)
+
+ id | record_key_prefix | plan_reference |                       title                        |    municipality    |        district         | land_use_category |    approval_status    | approval_date |           corridor_match_reason           | geocode_status |               geom_25832_wkt               
+----+-------------------+----------------+----------------------------------------------------+--------------------+-------------------------+-------------------+-----------------------+---------------+-------------------------------------------+----------------+--------------------------------------------
+  4 | f9778054398dΓÇª     | BP 009/2024    | Gewerbepark Nohra, 1. Bauabschnitt                 | Nohra              | Landkreis Weimarer Land | GE                | ├ûffentliche Auslegung | 2024-06-03    | municipality_allowlist:Nohra              | cached         | POINT(657986.2187455542 5648531.982955716)
+  3 | 6198deb67314ΓÇª     | BP 077/2024    | Logistikzentrum Gotha-S├╝d                          | Gotha              | Landkreis Gotha         | LOGISTIK          | Beschlossen           | 2024-05-22    | municipality_allowlist:Gotha              | cached         | POINT(620738.033122886 5645471.123220483)
+  1 | 18b43d3b3589ΓÇª     | BP 041/2024    | Bebauungsplan Nr. 12 ΓÇ₧Gewerbegebiet Eisenach-NordΓÇ£ | Eisenach           | Wartburgkreis           | GE                | Genehmigt             | 2024-03-14    | municipality_allowlist:Eisenach           | cached         | POINT(592342.7840833248 5647823.804150383)
+  2 | e843b02cb55eΓÇª     | BP 118/2023    | Industriepark H├╢rselberg ΓÇô 2. ├änderung             | H├╢rselberg-Hainich | Wartburgkreis           | GI                | Satzung in Kraft      | 2023-11-09    | municipality_allowlist:H├╢rselberg-Hainich | cached         | POINT(602952.3703082204 5648991.711813523)
+(4 rows)
+
+ run_number | status  | records_fetched | records_filtered | records_inserted | records_updated | records_rejected 
+------------+---------+-----------------+------------------+------------------+-----------------+------------------
+          1 | partial |               8 |                3 |                4 |               0 |                1
+          2 | partial |               8 |                3 |                0 |               4 |                1
+(2 rows)
+
+ rows_violating_filter_contract 
+--------------------------------
+                              0
+(1 row)
+

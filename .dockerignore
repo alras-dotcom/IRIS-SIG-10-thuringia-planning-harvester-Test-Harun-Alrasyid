@@ -1,0 +1,14 @@
+.git
+.gitignore
+.devcontainer
+.github
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.env
+evidence
+*.log
